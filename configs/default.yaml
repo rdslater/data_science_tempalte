@@ -1,0 +1,16 @@
+# All settings for train/predict. Relative paths are resolved from the repo root.
+# Paths may use environment variables from .env, e.g. ${DATA_DIR}/claims.parquet
+
+seed: 42
+
+paths:
+  model_dir: models        # train.py writes here; predict.py reads from here
+
+data:
+  id_column: id            # passed through to predictions so results can be joined back
+  label_column: label      # optional in prediction input; if present, accuracy is logged
+
+train:
+  test_size: 0.2
+  max_iter: 2000           # LogisticRegression iterations
+  min_accuracy: 0.90       # quality gate: refuse to save a model worse than this
